@@ -6,6 +6,7 @@ import { routing } from "@/src/i18n/routing";
 import { notFound } from "next/navigation";
 import SelectLang from "@/src/SelectLang";
 import { Link } from "@/src/i18n/navigation";
+import Providers from "@/src/components/Providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,13 +43,17 @@ export default async function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        <Providers>
 
-        <NextIntlClientProvider>
-          <SelectLang />
-          <Link href="/about" >About</Link>
-          <Link href="/" >Home</Link>
-          {children}
-        </NextIntlClientProvider>
+
+          <NextIntlClientProvider>
+            <SelectLang />
+            <Link href="/about" >About</Link>
+            <Link href="/" >Home</Link>
+            {children}
+          </NextIntlClientProvider>
+        </Providers>
+
       </body>
     </html>
   );
