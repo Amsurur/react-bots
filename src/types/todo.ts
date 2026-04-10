@@ -10,6 +10,11 @@ export interface IResponse {
     errors: any[],
     statusCode: number
 }
+export interface IResponseById {
+    data: IData,
+    errors: any[],
+    statusCode: number
+}
 export interface IImage {
     id: number;
     imageName: string
